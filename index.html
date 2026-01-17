@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monogamy vs Polygamy Countries 2026</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .country-table {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .monogamy-header {
+            background-color: #dc3545;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .polygamy-header {
+            background-color: #28a745;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .country-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .country-item:hover {
+            background-color: #f1f1f1;
+            transform: translateX(5px);
+        }
+        
+        .country-flag {
+            width: 30px;
+            height: 20px;
+            margin-right: 10px;
+            border-radius: 3px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            filter: saturate(2);
+            transition: all 2s ease;
+        }
+        
+        .country-item:hover .country-flag {
+            filter: saturate(2) drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+        }
+        
+        .monogamy-column {
+            background-color: #ffebee;
+        }
+        
+        .polygamy-column {
+            background-color: #e8f5e9;
+        }
+        
+        .table-container {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .column {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .note {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e7f3fe;
+            border-left: 6px solid #2196F3;
+            margin-bottom: 20px;
+        }
+        
+        .voice-controls {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .voice-btn {
+            margin: 0 10px;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .male-voice {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        .female-voice {
+            background-color: #e91e63;
+            color: white;
+        }
+        
+        .voice-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .voice-btn.active {
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Bansa: Monogamy (Pula) vs Polygamy (Berde) 2026</h1>
+        
+        <div class="voice-controls">
+            <button class="voice-btn male-voice" id="maleVoiceBtn">Lalaking Boses</button>
+            <button class="voice-btn female-voice" id="femaleVoiceBtn">Babae na Boses</button>
+        </div>
+        
+        <div class="note">
+            <strong>Pabatid:</strong> Ang listahang ito ay nakabatay sa pambansang batas. Ang ilang mga bansa ay may lokal na kustombre na maaaring magkaiba sa pambansang batas.
+        </div>
+        
+        <div class="table-container">
+            <div class="column">
+                <div class="monogamy-header">Mga Bansa na Monogamy Lamang</div>
+                <div class="monogamy-column" id="monogamyCountries">
+                    <!-- North America -->
+                    <div class="country-item" data-country="United States">
+                        <img src="https://flagcdn.com/w20/us.png" alt="US Flag" class="country-flag">
+                        <span>United States</span>
+                    </div>
+                    <div class="country-item" data-country="Canada">
+                        <img src="https://flagcdn.com/w20/ca.png" alt="Canada Flag" class="country-flag">
+                        <span>Canada</span>
+                    </div>
+                    
+                    <!-- Europe -->
+                    <div class="country-item" data-country="United Kingdom">
+                        <img src="https://flagcdn.com/w20/gb.png" alt="UK Flag" class="country-flag">
+                        <span>United Kingdom</span>
+                    </div>
+                    <div class="country-item" data-country="France">
+                        <img src="https://flagcdn.com/w20/fr.png" alt="France Flag" class="country-flag">
+                        <span>France</span>
+                    </div>
+                    <div class="country-item" data-country="Germany">
+                        <img src="https://flagcdn.com/w20/de.png" alt="Germany Flag" class="country-flag">
+                        <span>Germany</span>
+                    </div>
+                    <div class="country-item" data-country="Italy">
+                        <img src="https://flagcdn.com/w20/it.png" alt="Italy Flag" class="country-flag">
+                        <span>Italy</span>
+                    </div>
+                    <div class="country-item" data-country="Spain">
+                        <img src="https://flagcdn.com/w20/es.png" alt="Spain Flag" class="country-flag">
+                        <span>Spain</span>
+                    </div>
+                    <div class="country-item" data-country="Sweden">
+                        <img src="https://flagcdn.com/w20/se.png" alt="Sweden Flag" class="country-flag">
+                        <span>Sweden</span>
+                    </div>
+                    <div class="country-item" data-country="Norway">
+                        <img src="https://flagcdn.com/w20/no.png" alt="Norway Flag" class="country-flag">
+                        <span>Norway</span>
+                    </div>
+                    <div class="country-item" data-country="Denmark">
+                        <img src="https://flagcdn.com/w20/dk.png" alt="Denmark Flag" class="country-flag">
+                        <span>Denmark</span>
+                    </div>
+                    <div class="country-item" data-country="Netherlands">
+                        <img src="https://flagcdn.com/w20/nl.png" alt="Netherlands Flag" class="country-flag">
+                        <span>Netherlands</span>
+                    </div>
+                    <div class="country-item" data-country="Belgium">
+                        <img src="https://flagcdn.com/w20/be.png" alt="Belgium Flag" class="country-flag">
+                        <span>Belgium</span>
+                    </div>
+                    <div class="country-item" data-country="Switzerland">
+                        <img src="https://flagcdn.com/w20/ch.png" alt="Switzerland Flag" class="country-flag">
+                        <span>Switzerland</span>
+                    </div>
+                    <div class="country-item" data-country="Austria">
+                        <img src="https://flagcdn.com/w20/at.png" alt="Austria Flag" class="country-flag">
+                        <span>Austria</span>
+                    </div>
+                    <div class="country-item" data-country="Ireland">
+                        <img src="https://flagcdn.com/w20/ie.png" alt="Ireland Flag" class="country-flag">
+                        <span>Ireland</span>
+                    </div>
+                    <div class="country-item" data-country="Portugal">
+                        <img src="https://flagcdn.com/w20/pt.png" alt="Portugal Flag" class="country-flag">
+                        <span>Portugal</span>
+                    </div>
+                    <div class="country-item" data-country="Finland">
+                        <img src="https://flagcdn.com/w20/fi.png" alt="Finland Flag" class="country-flag">
+                        <span>Finland</span>
+                    </div>
+                    <div class="country-item" data-country="Greece">
+                        <img src="https://flagcdn.com/w20/gr.png" alt="Greece Flag" class="country-flag">
+                        <span>Greece</span>
+                    </div>
+                    <div class="country-item" data-country="Poland">
+                        <img src="https://flagcdn.com/w20/pl.png" alt="Poland Flag" class="country-flag">
+                        <span>Poland</span>
+                    </div>
+                    <div class="country-item" data-country="Romania">
+                        <img src="https://flagcdn.com/w20/ro.png" alt="Romania Flag" class="country-flag">
+                        <span>Romania</span>
+                    </div>
+                    
+                    <!-- Asia-Pacific -->
+                    <div class="country-item" data-country="Japan">
+                        <img src="https://flagcdn.com/w20/jp.png" alt="Japan Flag" class="country-flag">
+                        <span>Japan</span>
+                    </div>
+                    <div class="country-item" data-country="South Korea">
+                        <img src="https://flagcdn.com/w20/kr.png" alt="South Korea Flag" class="country-flag">
+                        <span>South Korea</span>
+                    </div>
+                    <div class="country-item" data-country="Australia">
+                        <img src="https://flagcdn.com/w20/au.png" alt="Australia Flag" class="country-flag">
+                        <span>Australia</span>
+                    </div>
+                    <div class="country-item" data-country="New Zealand">
+                        <img src="https://flagcdn.com/w20/nz.png" alt="New Zealand Flag" class="country-flag">
+                        <span>New Zealand</span>
+                    </div>
+                    <div class="country-item" data-country="Singapore">
+                        <img src="https://flagcdn.com/w20/sg.png" alt="Singapore Flag" class="country-flag">
+                        <span>Singapore</span>
+                    </div>
+                    <div class="country-item" data-country="Philippines">
+                        <img src="https://flagcdn.com/w20/ph.png" alt="Philippines Flag" class="country-flag">
+                        <span>Philippines</span>
+                    </div>
+                    <div class="country-item" data-country="Thailand">
+                        <img src="https://flagcdn.com/w20/th.png" alt="Thailand Flag" class="country-flag">
+                        <span>Thailand</span>
+                    </div>
+                    <div class="country-item" data-country="Vietnam">
+                        <img src="https://flagcdn.com/w20/vn.png" alt="Vietnam Flag" class="country-flag">
+                        <span>Vietnam</span>
+                    </div>
+                    
+                    <!-- Latin America -->
+                    <div class="country-item" data-country="Brazil">
+                        <img src="https://flagcdn.com/w20/br.png" alt="Brazil Flag" class="country-flag">
+                        <span>Brazil</span>
+                    </div>
+                    <div class="country-item" data-country="Mexico">
+                        <img src="https://flagcdn.com/w20/mx.png" alt="Mexico Flag" class="country-flag">
+                        <span>Mexico</span>
+                    </div>
+                    <div class="country-item" data-country="Argentina">
+                        <img src="https://flagcdn.com/w20/ar.png" alt="Argentina Flag" class="country-flag">
+                        <span>Argentina</span>
+                    </div>
+                    <div class="country-item" data-country="Colombia">
+                        <img src="https://flagcdn.com/w20/co.png" alt="Colombia Flag" class="country-flag">
+                        <span>Colombia</span>
+                    </div>
+                    <div class="country-item" data-country="Chile">
+                        <img src="https://flagcdn.com/w20/cl.png" alt="Chile Flag" class="country-flag">
+                        <span>Chile</span>
+                    </div>
+                    <div class="country-item" data-country="Peru">
+                        <img src="https://flagcdn.com/w20/pe.png" alt="Peru Flag" class="country-flag">
+                        <span>Peru</span>
+                    </div>
+                    <div class="country-item" data-country="Venezuela">
+                        <img src="https://flagcdn.com/w20/ve.png" alt="Venezuela Flag" class="country-flag">
+                        <span>Venezuela</span>
+                    </div>
+                    
+                    <!-- Africa -->
+                    <div class="country-item" data-country="Kenya">
+                        <img src="https://flagcdn.com/w20/ke.png" alt="Kenya Flag" class="country-flag">
+                        <span>Kenya</span>
+                    </div>
+                    <div class="country-item" data-country="Nigeria">
+                        <img src="https://flagcdn.com/w20/ng.png" alt="Nigeria Flag" class="country-flag">
+                        <span>Nigeria</span>
+                    </div>
+                    <div class="country-item" data-country="South Africa">
+                        <img src="https://flagcdn.com/w20/za.png" alt="South Africa Flag" class="country-flag">
+                        <span>South Africa</span>
+                    </div>
+                    
+                    <!-- Middle East -->
+                    <div class="country-item" data-country="Israel">
+                        <img src="https://flagcdn.com/w20/il.png" alt="Israel Flag" class="country-flag">
+                        <span>Israel</span>
+                    </div>
+                    
+                    <!-- Other -->
+                    <div class="country-item" data-country="Russia">
+                        <img src="https://flagcdn.com/w20/ru.png" alt="Russia Flag" class="country-flag">
+                        <span>Russia</span>
+                    </div>
+                    <div class="country-item" data-country="Ukraine">
+                        <img src="https://flagcdn.com/w20/ua.png" alt="Ukraine Flag" class="country-flag">
+                        <span>Ukraine</span>
+                    </div>
+                    <div class="country-item" data-country="Egypt">
+                        <img src="https://flagcdn.com/w20/eg.png" alt="Egypt Flag" class="country-flag">
+                        <span>Egypt</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="column">
+                <div class="polygamy-header">Mga Bansa na Pinapayagan ang Polygamy</div>
+                <div class="polygamy-column" id="polygamyCountries">
+                    <!-- Middle East -->
+                    <div class="country-item" data-country="Saudi Arabia">
+                        <img src="https://flagcdn.com/w20/sa.png" alt="Saudi Arabia Flag" class="country-flag">
+                        <span>Saudi Arabia</span>
+                    </div>
+                    <div class="country-item" data-country="UAE">
+                        <img src="https://flagcdn.com/w20/ae.png" alt="UAE Flag" class="country-flag">
+                        <span>United Arab Emirates</span>
+                    </div>
+                    <div class="country-item" data-country="Qatar">
+                        <img src="https://flagcdn.com/w20/qa.png" alt="Qatar Flag" class="country-flag">
+                        <span>Qatar</span>
+                    </div>
+                    <div class="country-item" data-country="Kuwait">
+                        <img src="https://flagcdn.com/w20/kw.png" alt="Kuwait Flag" class="country-flag">
+                        <span>Kuwait</span>
+                    </div>
+                    <div class="country-item" data-country="Bahrain">
+                        <img src="https://flagcdn.com/w20/bh.png" alt="Bahrain Flag" class="country-flag">
+                        <span>Bahrain</span>
+                    </div>
+                    <div class="country-item" data-country="Oman">
+                        <img src="https://flagcdn.com/w20/om.png" alt="Oman Flag" class="country-flag">
+                        <span>Oman</span>
+                    </div>
+                    <div class="country-item" data-country="Yemen">
+                        <img src="https://flagcdn.com/w20/ye.png" alt="Yemen Flag" class="country-flag">
+                        <span>Yemen</span>
+                    </div>
+                    <div class="country-item" data-country="Iran">
+                        <img src="https://flagcdn.com/w20/ir.png" alt="Iran Flag" class="country-flag">
+                        <span>Iran</span>
+                    </div>
+                    <div class="country-item" data-country="Iraq">
+                        <img src="https://flagcdn.com/w20/iq.png" alt="Iraq Flag" class="country-flag">
+                        <span>Iraq</span>
+                    </div>
+                    <div class="country-item" data-country="Jordan">
+                        <img src="https://flagcdn.com/w20/jo.png" alt="Jordan Flag" class="country-flag">
+                        <span>Jordan</span>
+                    </div>
+                    <div class="country-item" data-country="Syria">
+                        <img src="https://flagcdn.com/w20/sy.png" alt="Syria Flag" class="country-flag">
+                        <span>Syria</span>
+                    </div>
+                    <div class="country-item" data-country="Lebanon">
+                        <img src="https://flagcdn.com/w20/lb.png" alt="Lebanon Flag" class="country-flag">
+                        <span>Lebanon</span>
+                    </div>
+                    
+                    <!-- Africa -->
+                    <div class="country-item" data-country="Libya">
+                        <img src="https://flagcdn.com/w20/ly.png" alt="Libya Flag" class="country-flag">
+                        <span>Libya</span>
+                    </div>
+                    <div class="country-item" data-country="Sudan">
+                        <img src="https://flagcdn.com/w20/sd.png" alt="Sudan Flag" class="country-flag">
+                        <span>Sudan</span>
+                    </div>
+                    <div class="country-item" data-country="Morocco">
+                        <img src="https://flagcdn.com/w20/ma.png" alt="Morocco Flag" class="country-flag">
+                        <span>Morocco</span>
+                    </div>
+                    <div class="country-item" data-country="Algeria">
+                        <img src="https://flagcdn.com/w20/dz.png" alt="Algeria Flag" class="country-flag">
+                        <span>Algeria</span>
+                    </div>
+                    <div class="country-item" data-country="Tunisia">
+                        <img src="https://flagcdn.com/w20/tn.png" alt="Tunisia Flag" class="country-flag">
+                        <span>Tunisia</span>
+                    </div>
+                    <div class="country-item" data-country="Mali">
+                        <img src="https://flagcdn.com/w20/ml.png" alt="Mali Flag" class="country-flag">
+                        <span>Mali</span>
+                    </div>
+                    <div class="country-item" data-country="Niger">
+                        <img src="https://flagcdn.com/w20/ne.png" alt="Niger Flag" class="country-flag">
+                        <span>Niger</span>
+                    </div>
+                    <div class="country-item" data-country="Chad">
+                        <img src="https://flagcdn.com/w20/td.png" alt="Chad Flag" class="country-flag">
+                        <span>Chad</span>
+                    </div>
+                    <div class="country-item" data-country="Senegal">
+                        <img src="https://flagcdn.com/w20/sn.png" alt="Senegal Flag" class="country-flag">
+                        <span>Senegal</span>
+                    </div>
+                    <div class="country-item" data-country="Gambia">
+                        <img src="https://flagcdn.com/w20/gm.png" alt="Gambia Flag" class="country-flag">
+                        <span>Gambia</span>
+                    </div>
+                    <div class="country-item" data-country="Guinea">
+                        <img src="https://flagcdn.com/w20/gn.png" alt="Guinea Flag" class="country-flag">
+                        <span>Guinea</span>
+                    </div>
+                    <div class="country-item" data-country="Sierra Leone">
+                        <img src="https://flagcdn.com/w20/sl.png" alt="Sierra Leone Flag" class="country-flag">
+                        <span>Sierra Leone</span>
+                    </div>
+                    <div class="country-item" data-country="Liberia">
+                        <img src="https://flagcdn.com/w20/lr.png" alt="Liberia Flag" class="country-flag">
+                        <span>Liberia</span>
+                    </div>
+                    <div class="country-item" data-country="Ivory Coast">
+                        <img src="https://flagcdn.com/w20/ci.png" alt="Ivory Coast Flag" class="country-flag">
+                        <span>Ivory Coast</span>
+                    </div>
+                    <div class="country-item" data-country="Burkina Faso">
+                        <img src="https://flagcdn.com/w20/bf.png" alt="Burkina Faso Flag" class="country-flag">
+                        <span>Burkina Faso</span>
+                    </div>
+                    <div class="country-item" data-country="Ghana">
+                        <img src="https://flagcdn.com/w20/gh.png" alt="Ghana Flag" class="country-flag">
+                        <span>Ghana</span>
+                    </div>
+                    <div class="country-item" data-country="Togo">
+                        <img src="https://flagcdn.com/w20/tg.png" alt="Togo Flag" class="country-flag">
+                        <span>Togo</span>
+                    </div>
+                    <div class="country-item" data-country="Benin">
+                        <img src="https://flagcdn.com/w20/bj.png" alt="Benin Flag" class="country-flag">
+                        <span>Benin</span>
+                    </div>
+                    <div class="country-item" data-country="Cameroon">
+                        <img src="https://flagcdn.com/w20/cm.png" alt="Cameroon Flag" class="country-flag">
+                        <span>Cameroon</span>
+                    </div>
+                    <div class="country-item" data-country="Central African Republic">
+                        <img src="https://flagcdn.com/w20/cf.png" alt="CAR Flag" class="country-flag">
+                        <span>Central African Republic</span>
+                    </div>
+                    <div class="country-item" data-country="Congo">
+                        <img src="https://flagcdn.com/w20/cg.png" alt="Congo Flag" class="country-flag">
+                        <span>Congo</span>
+                    </div>
+                    <div class="country-item" data-country="Democratic Republic of Congo">
+                        <img src="https://flagcdn.com/w20/cd.png" alt="DRC Flag" class="country-flag">
+                        <span>Democratic Republic of Congo</span>
+                    </div>
+                    <div class="country-item" data-country="Uganda">
+                        <img src="https://flagcdn.com/w20/ug.png" alt="Uganda Flag" class="country-flag">
+                        <span>Uganda</span>
+                    </div>
+                    <div class="country-item" data-country="Rwanda">
+                        <img src="https://flagcdn.com/w20/rw.png" alt="Rwanda Flag" class="country-flag">
+                        <span>Rwanda</span>
+                    </div>
+                    <div class="country-item" data-country="Burundi">
+                        <img src="https://flagcdn.com/w20/bi.png" alt="Burundi Flag" class="country-flag">
+                        <span>Burundi</span>
+                    </div>
+                    <div class="country-item" data-country="Tanzania">
+                        <img src="https://flagcdn.com/w20/tz.png" alt="Tanzania Flag" class="country-flag">
+                        <span>Tanzania</span>
+                    </div>
+                    <div class="country-item" data-country="Malawi">
+                        <img src="https://flagcdn.com/w20/mw.png" alt="Malawi Flag" class="country-flag">
+                        <span>Malawi</span>
+                    </div>
+                    <div class="country-item" data-country="Zambia">
+                        <img src="https://flagcdn.com/w20/zm.png" alt="Zambia Flag" class="country-flag">
+                        <span>Zambia</span>
+                    </div>
+                    <div class="country-item" data-country="Mozambique">
+                        <img src="https://flagcdn.com/w20/mz.png" alt="Mozambique Flag" class="country-flag">
+                        <span>Mozambique</span>
+                    </div>
+                    <div class="country-item" data-country="Zimbabwe">
+                        <img src="https://flagcdn.com/w20/zw.png" alt="Zimbabwe Flag" class="country-flag">
+                        <span>Zimbabwe</span>
+                    </div>
+                    <div class="country-item" data-country="Botswana">
+                        <img src="https://flagcdn.com/w20/bw.png" alt="Botswana Flag" class="country-flag">
+                        <span>Botswana</span>
+                    </div>
+                    <div class="country-item" data-country="Namibia">
+                        <img src="https://flagcdn.com/w20/na.png" alt="Namibia Flag" class="country-flag">
+                        <span>Namibia</span>
+                    </div>
+                    <div class="country-item" data-country="Eritrea">
+                        <img src="https://flagcdn.com/w20/er.png" alt="Eritrea Flag" class="country-flag">
+                        <span>Eritrea</span>
+                    </div>
+                    <div class="country-item" data-country="Djibouti">
+                        <img src="https://flagcdn.com/w20/dj.png" alt="Djibouti Flag" class="country-flag">
+                        <span>Djibouti</span>
+                    </div>
+                    <div class="country-item" data-country="Somalia">
+                        <img src="https://flagcdn.com/w20/so.png" alt="Somalia Flag" class="country-flag">
+                        <span>Somalia</span>
+                    </div>
+                    
+                    <!-- Asia -->
+                    <div class="country-item" data-country="Afghanistan">
+                        <img src="https://flagcdn.com/w20/af.png" alt="Afghanistan Flag" class="country-flag">
+                        <span>Afghanistan</span>
+                    </div>
+                    <div class="country-item" data-country="Pakistan">
+                        <img src="https://flagcdn.com/w20/pk.png" alt="Pakistan Flag" class="country-flag">
+                        <span>Pakistan</span>
+                    </div>
+                    <div class="country-item" data-country="Bangladesh">
+                        <img src="https://flagcdn.com/w20/bd.png" alt="Bangladesh Flag" class="country-flag">
+                        <span>Bangladesh</span>
+                    </div>
+                    <div class="country-item" data-country="Malaysia">
+                        <img src="https://flagcdn.com/w20/my.png" alt="Malaysia Flag" class="country-flag">
+                        <span>Malaysia</span>
+                    </div>
+                    <div class="country-item" data-country="Indonesia">
+                        <img src="https://flagcdn.com/w20/id.png" alt="Indonesia Flag" class="country-flag">
+                        <span>Indonesia</span>
+                    </div>
+                    <div class="country-item" data-country="Brunei">
+                        <img src="https://flagcdn.com/w20/bn.png" alt="Brunei Flag" class="country-flag">
+                        <span>Brunei</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Text-to-speech functionality
+        let currentVoice = null;
+        let maleVoice = null;
+        let femaleVoice = null;
+        
+        // Load voices
+        function loadVoices() {
+            const voices = window.speechSynthesis.getVoices();
+            
+            // Try to find Tagalog voices first
+            maleVoice = voices.find(voice => voice.lang.includes('tl') && voice.name.toLowerCase().includes('male'));
+            femaleVoice = voices.find(voice => voice.lang.includes('tl') && voice.name.toLowerCase().includes('female'));
+            
+            // If no Tagalog voices found, use English voices as fallback
+            if (!maleVoice) {
+                maleVoice = voices.find(voice => voice.lang.includes('en') && voice.name.toLowerCase().includes('male')) || voices[0];
+            }
+            if (!femaleVoice) {
+                femaleVoice = voices.find(voice => voice.lang.includes('en') && voice.name.toLowerCase().includes('female')) || voices[1] || voices[0];
+            }
+            
+            // Set default voice to male
+            currentVoice = maleVoice;
+            document.getElementById('maleVoiceBtn').classList.add('active');
+        }
+        
+        // Wait for voices to be loaded
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        } else {
+            // For some browsers, voices are loaded immediately
+            setTimeout(loadVoices, 100);
+        }
+        
+        // Voice button event listeners
+        document.getElementById('maleVoiceBtn').addEventListener('click', function() {
+            currentVoice = maleVoice;
+            document.querySelectorAll('.voice-btn').forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+        });
+        
+        document.getElementById('femaleVoiceBtn').addEventListener('click', function() {
+            currentVoice = femaleVoice;
+            document.querySelectorAll('.voice-btn').forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+        });
+        
+        // Country click event for text-to-speech
+        document.querySelectorAll('.country-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const countryName = this.querySelector('span').textContent;
+                speakCountryName(countryName);
+            });
+        });
+        
+        function speakCountryName(countryName) {
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            // Create a new speech utterance
+            const utterance = new SpeechSynthesisUtterance();
+            
+            // Set the text to speak (Tagalog translation)
+            const isMonogamyCountry = document.querySelector(`[data-country="${countryName}"]`).closest('#monogamyCountries');
+            const textToSpeak = isMonogamyCountry 
+                ? `${countryName}. Isang bansa na monogamy lamang ang legal.` 
+                : `${countryName}. Isang bansa na pinapayagan ang polygamy.`;
+            
+            utterance.text = textToSpeak;
+            utterance.voice = currentVoice;
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            // Speak the text
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // Add glow effect to flags on hover
+        document.querySelectorAll('.country-flag').forEach(flag => {
+            flag.addEventListener('mouseenter', function() {
+                this.style.filter = 'saturate(2) drop-shadow(0 0 10px rgba(255, 215, 0, 0.7))';
+            });
+            
+            flag.addEventListener('mouseleave', function() {
+                this.style.filter = 'saturate(2)';
+            });
+        });
+    </script>
+</body>
+</html>
